@@ -17,6 +17,7 @@ use crate::handshake::handshake_message_client_key_exchange::*;
 use crate::handshake::handshake_message_finished::*;
 use crate::handshake::handshake_message_server_key_exchange::*;
 use crate::handshake::*;
+use crate::keylog;
 use crate::prf::*;
 use crate::record_layer::record_layer_header::*;
 use crate::record_layer::*;
@@ -774,5 +775,6 @@ async fn initialize_cipher_suite(
         }
     }
 
+    keylog::log_client_random_master_secret(&client_random, &state.master_secret);
     Ok(())
 }

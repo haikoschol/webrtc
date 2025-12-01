@@ -23,6 +23,7 @@ pub mod prf;
 pub mod record_layer;
 pub mod signature_hash_algorithm;
 pub mod state;
+mod keylog;
 
 use cipher_suite::*;
 pub use error::Error;
