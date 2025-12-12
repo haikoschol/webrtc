@@ -493,13 +493,15 @@ impl AgentInternal {
         };
 
         if let (Some(local), Some(remote)) = (local, remote) {
-            let last_sent = SystemTime::now()
-                .duration_since(local.last_sent())
-                .unwrap_or_else(|_| Duration::from_secs(0));
+            let last_sent = Duration::from_secs(99999);
+            // let last_sent = SystemTime::now()
+            //     .duration_since(local.last_sent())
+            //     .unwrap_or_else(|_| Duration::from_secs(0));
 
-            let last_received = SystemTime::now()
-                .duration_since(remote.last_received())
-                .unwrap_or_else(|_| Duration::from_secs(0));
+            let last_received = Duration::from_secs(99999);
+            // let last_received = SystemTime::now()
+            //     .duration_since(remote.last_received())
+            //     .unwrap_or_else(|_| Duration::from_secs(0));
 
             if (self.keepalive_interval != Duration::from_secs(0))
                 && ((last_sent > self.keepalive_interval)
